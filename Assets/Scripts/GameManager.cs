@@ -39,6 +39,11 @@ public class GameManager : MonoBehaviour
 
     private void DealClicked()
     {
+        if (playerScript.GetMoney() < 25)
+        {
+            CheckGameOver();
+            return;
+        }
         playerScript.ResetHand();
         dealerScript.ResetHand();
         dealerScoreText.gameObject.SetActive(false);
@@ -135,6 +140,15 @@ public class GameManager : MonoBehaviour
             hideCard.GetComponent<Renderer>().enabled = false;
             cashText.text = "$" + playerScript.GetMoney().ToString();
             standClicks = 0;
+
+            if (playerScript.GetMoney() <= 0)
+            {
+                CheckGameOver();
+            }   
+            else
+            {
+                dealBtn.gameObject.SetActive(true);
+            }
         }
     }
 
@@ -142,10 +156,31 @@ public class GameManager : MonoBehaviour
     {
         Text newBet = betBtn.GetComponentInChildren(typeof(Text)) as Text;
         int intBet = int.Parse(newBet.text.ToString().Remove(0, 1));
+        if (playerScript.GetMoney() < intBet)
+        {   
+            mainText.text = "Not enough money to bet.";
+            mainText.gameObject.SetActive(true);
+            return;
+        }
         playerScript.AdjustMoney(-intBet);
         cashText.text = "$" + playerScript.GetMoney().ToString();
-        pot += (intBet * 2);
+        //pot += (intBet * 2);
+        pot += intBet;
         betsText.text = "Bets: $" + pot.ToString();
+    }
+
+    private void CheckGameOver()
+    {
+        if (playerScript.GetMoney() <= 0)
+        {
+            mainText.text = "Game Over! You have no money.";
+            mainText.gameObject.SetActive(true);
+
+            dealBtn.gameObject.SetActive(false);
+            hitBtn.gameObject.SetActive(false);
+            standBtn.gameObject.SetActive(false);
+            betBtn.gameObject.SetActive(false);
+        }
     }
 
 

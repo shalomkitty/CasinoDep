@@ -36,7 +36,7 @@ public class PlayerScript : MonoBehaviour
         {
             aceList.Add(hand[cardIndex].GetComponent<CardScript>());
         }
-        //AceCheck();
+        AceCheck();
         cardIndex++;
         return handValue;
     }
